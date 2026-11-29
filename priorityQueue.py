@@ -14,8 +14,7 @@ class PriorityQueue:
     def isEmpty(self):
         return True if self.front == None else False
     
-    def enqueue(self, new_node):
-        
+    def enqueue(self, new_node): 
         if self.isEmpty() == True:
             self.front = new_node
             return 
