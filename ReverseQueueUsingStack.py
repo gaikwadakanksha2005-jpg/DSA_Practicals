@@ -1,8 +1,10 @@
+
 #Reverse Stack-Queue
 class Node:
     def __init__(self, value):
         self.data=value
         self.next=None
+
 class stack:
     def __init__(self):
         self.top=None
@@ -27,6 +29,8 @@ class stack:
             print(temp.data, end=" ")
             temp=temp.next
         print()
+
+
 class LQueue:
     def __init__(self):
         self.front=self.rear=None
@@ -52,7 +56,7 @@ class LQueue:
         while temp:
             print(temp.data, end="->")
             temp=temp.next
-        print()
+        print(None)
 
 def reverse_queue(q1):
     print("Reverse Queue using Stack")
