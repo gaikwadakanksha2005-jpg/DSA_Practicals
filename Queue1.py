@@ -25,14 +25,33 @@ class Queue:
     def display(self):
         temp=self.front
         while temp:
-            print(temp.data)
+            print(temp.data,)
             temp=temp.next
-        print(" ")
+       
 
-q=Queue()
-q.enqueue(Node(10)) 
-q.enqueue(Node(20))    
-q.enqueue(Node(30))
-q.display()
-q.dequeue()
-q.display()                                                 
+q = Queue()
+
+while True:
+    print("\n1. Enqueue")
+    print("2. Dequeue")
+    print("3. Display")
+    print("4. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        val = int(input("Enter value to insert: "))
+        q.enqueue(Node(val))
+
+    elif choice == 2:
+        q.dequeue()
+
+    elif choice == 3:
+        q.display()
+
+    elif choice == 4:
+        print("Exiting...")
+        break
+
+    else:
+        print("Invalid choice")
