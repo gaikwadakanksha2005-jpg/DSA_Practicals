@@ -1,123 +1,106 @@
-class Node:
-    def __init__(self,val):
-        self.left=None
-        self.data=val
-        self.right=None
+# #linear search
 
-class BST:
-    cnt=0
-    lcnt=0
-    def __init__(self):
-        self.root=None
-         
+def linear_search(arr,key):
+    for i in range(len(arr)):
+        if arr[i]==key:
+            return i 
+    return -1
+arr=list(map(int,input("Enter Elements:").split()))
+key=int(input("Enter key:"))
+print("Result:",linear_search(arr,key))
 
-    def insert(self,new_node):
-        if self.root is None:
-            self.root=new_node
-            return
+
+# #Binary Search
+def binary(arr,key):
+    low=0
+    high=len(arr)-1
+
+    while low<=high:
+        mid=(low+high)//2
+
+        if arr[mid]==key:
+            return mid
+        elif arr[mid]<key:
+            low=mid+1
         else:
-            temp=self.root
-            while True:
-                if new_node.data<temp.data:
-                    if temp.left is None:
-                        temp.left=new_node
-                        return 
-                    else:
-                        temp=temp.left
-                else:        
-                    if temp.right is None:
-                        temp.right= new_node
-                        return 
-                    else:
-                        temp=temp.right       
+            high=mid-1
 
-    def inorder(self,rt):
-        if rt is None:
-            return
+    print("not Found")
+    return -1                
+
+arr=list(map(int,input("Enter Elements:").split()))
+key=int(input("Enter key:"))
+print("Result:",binary(arr,key))    
+
+# #bubble sort
+def bubble(arr):
+    n=len(arr)
+
+    for i in range(n):
+        for j in range(n-i-1):
+            if arr[j]>arr[j+1]:
+                arr[j],arr[j+1]=arr[j+1],arr[j]
+    return arr
+
+arr=list(map(int,input("Enter Elements:").split()))
+print("Result:",bubble(arr))            
+
+
+# #Merge Sort
+
+def merge_sort(arr):
+    if len(arr)<=1:
+        return arr
+
+    mid=len(arr)//2
+    left=merge_sort(arr[:mid])
+    right=merge_sort(arr[mid:])
+    return merge(left,right)
+
+def merge(left,right):
+    result=[]
+    i=j=0
+    while i<len(left) and j<len(right):
+        if left[i]<right[j]:
+            result.append(left[i])
+            i+=1
         else:
-            self.inorder(rt.left) 
-            print(rt.data,end=" ")
-            
-            self.inorder(rt.right)    
+            result.append(right[j])
+            j+=1
 
-    def count(self, rt):
-        if rt is None:
-            return 
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result 
+
+arr=list(map(int,input("Enter Elements:").split()))
+print("Result:",merge_sort(arr))           
+
+
+#Quick Sort:
+def partition(arr,low,high):
+    pivot=arr[low]
+    i=low
+    j=high
+
+    while True:
+        while i<=high and arr[i]<=pivot:
+            i+=1
+        while arr[j]>pivot:
+            j-=1
+
+        if i<j:
+            arr[i],arr[j]=arr[j],arr[i]
         else:
-            self.count(rt.left)
-            self.cnt+=1
-            self.count(rt.right)
-            self.lcnt+=1
+            arr[low],arr[j]=arr[j],arr[low]
+            return j
 
-    def preorder(self,rt):
-        if rt is None:
-            return
-        else:
-            print(rt.data,end=" ")
-            self.preorder(rt.left)
-            self.preorder(rt.right)
+def quick_sort(arr,low,high):
+    if low<high:
+        p=partition(arr,low,high)
+        quick_sort(arr,low,p-1)
+        quick_sort(arr,p+1,high)
+arr=list(map(int,input("Enter Elements:").split()))
+quick_sort(arr,0,len(arr)-1)
+print(arr)                    
 
-    def postorder(self,rt):
-        if rt is None:
-            return
-        else:
-            self.postorder(rt.left)
-            self.postorder(rt.right)
-            print(rt.data,end=" ")
 
-    def findminmax(self,rt):
-        temp=rt
-        while temp.left:
-            temp=temp.left
-        print("\n Min Node:",temp.data)       
-
-        temp=rt
-        while temp.right :
-            temp= temp.right
-        print("\n Max Node",temp.data)   
-
-    def search(self,key):
-            temp=self.root
-            while temp:
-                if temp.data==key:
-                    return True
-                elif key<temp.data:
-                    temp=temp.left
-                else:
-                    temp=temp.right
-            return False          
-
-b1=BST()
-n = int(input("Enter number of nodes: "))
-
-for i in range(n):
-    val = int(input("Enter node value: "))
-    b1.insert(Node(val))
-
-print("\nInorder:")
-b1.inorder(b1.root)
-
-print("\nPreorder:")
-b1.preorder(b1.root)
-
-print("\nPostorder:")
-b1.postorder(b1.root)
-
-b1.findminmax(b1.root)
-
-# Count left subtree
-b1.count(b1.root.left)
-print("\nTotal no of nodes in left subtree:", b1.cnt)
-
-# Count right subtree
-b1.cnt = 0
-b1.lcnt = 0
-b1.count(b1.root.right)
-print("Total no of nodes in right subtree:", b1.cnt)
-
-key = int(input("\nEnter element to search: "))
-
-if b1.search(key):
-    print("Found")
-else:
-    print("Not found")
